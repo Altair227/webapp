@@ -33,6 +33,11 @@ dependencies = [
     "types-wtforms>=3.3.0.20261104",
 ]
 
+[dependency-groups]
+dev = [
+    "djlint>=1.54.8",
+]
+
 [tool.ruff]
 line-length = 79
 cache-dir = "docker/runtime/cache/ruff"
@@ -118,3 +123,10 @@ ignored-modules = ["alembic.op"]
 # names required by Alembic in migrations/versions
 good-names = ["i", "j", "k", "ex", "Run", "_", "revision", "down_revision", "branch_labels", "depends_on"]
 module-rgx = "([a-z_][a-z0-9_]*|\\d{8}_\\d{6}_[a-z0-9_]+)$"
+
+[tool.djlint]
+profile = "jinja"
+indent = 2
+max_line_length = 100
+ignore = "H030,H031"
+
